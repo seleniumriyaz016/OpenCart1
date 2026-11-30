@@ -4,10 +4,9 @@ import { Locator, Page } from "@playwright/test";
 import { BasePage } from "./BasePage.po";
 
 
-
 export class LoginPage extends BasePage{
 
-   //  page:Page;
+   // page:Page;
 
 //1. private locators
 
@@ -19,24 +18,16 @@ private readonly loginButton:Locator;
 //constructor : initialize locators
 constructor(page:Page){
     super(page);
-    //page.goto('https://tutorialsninja.com/demo/index.php?route=account/login');
+    page.goto('?route=account/login');
     this.emailIdTextbox=page.getByRole("textbox",{name:'E-Mail Address'});
     this.passwordTextbox=page.getByRole("textbox",{name:'Password'});
     this.forgotPasswordLink=page.getByRole('link', { name: 'Forgotten Password' }).first();
     this.loginButton=page.getByRole("button",{name:'Login'});
-    //this.page=page;
+    this.page=page;
                    
 }
 
 
-async gotoLoginPage(){
-
-    await this.page.goto('');
-    await this.page.waitForTimeout(3000);
-   //expect(accountPage.getTitle()).toBe('My Account')
-    await this.page.goto('?route=account/login') 
-
-}
 
 async doLogin(username:string,password:string){
 
@@ -49,11 +40,8 @@ async doLogin(username:string,password:string){
 }
 
 
-// async getPageTitle():Promise<string>{
 
-//     return await this.page.title();
 
-// }
 
 
 }

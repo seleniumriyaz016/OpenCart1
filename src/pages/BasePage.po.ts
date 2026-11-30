@@ -1,7 +1,9 @@
-import { Page } from "@playwright/test";
+
+import { Locator, Page } from "@playwright/test";
+
 export class BasePage{
 
-    protected readonly page:Page;
+    protected page:Page;
 
     constructor(page:Page){
         this.page=page;
@@ -10,7 +12,6 @@ export class BasePage{
     async getPageTitle():Promise<string>{
 
     return await this.page.title();
-
 }
 
 
