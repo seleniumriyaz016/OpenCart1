@@ -1,10 +1,12 @@
 import  {test as base} from '@playwright/test';
 import { LoginPage } from "../pages/LoginPage.po";
 import { MyAccountPage } from "../pages/MyAccountPage.po";
+import { CsvHelper } from '../utils/CsvHelper';
 
 type pageFixture = {
-    loginPage:LoginPage;
-    accountPage:MyAccountPage;
+    loginPage:LoginPage,
+    accountPage:MyAccountPage,
+    testData:Record<string,string>[]
 };
 
 
@@ -19,6 +21,10 @@ export let test=base.extend<pageFixture>({
         let loginPage=new MyAccountPage(page);
         await use(loginPage);
 
+    },
+    testData:async({},use)=>{
+        let testData=CsvHelper.readCsv('src/data/loginData.csv');
+        await use(testData);
     }
 
 

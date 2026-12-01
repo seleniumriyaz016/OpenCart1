@@ -14,6 +14,7 @@ private readonly emailIdTextbox:Locator;
 private readonly passwordTextbox:Locator;
 private readonly forgotPasswordLink:Locator;
 private readonly loginButton:Locator;
+private readonly invalidLoginError;
 
 //constructor : initialize locators
 constructor(page:Page){
@@ -23,6 +24,7 @@ constructor(page:Page){
     this.passwordTextbox=page.getByRole("textbox",{name:'Password'});
     this.forgotPasswordLink=page.getByRole('link', { name: 'Forgotten Password' }).first();
     this.loginButton=page.getByRole("button",{name:'Login'});
+    this.invalidLoginError=page.locator("div.alert.alert-danger.alert-dismissible");
     this.page=page;
                    
 }
@@ -40,7 +42,10 @@ async doLogin(username:string,password:string){
 }
 
 
-
+async inInvalidLoginErrorDisplayed():Promise<boolean>{
+    return await this.invalidLoginError.isVisible();
+    
+}
 
 
 
